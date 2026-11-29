@@ -7,13 +7,13 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { InMemorySpeakerHistoryStore, paceAckText, type PaceClock } from '@omadia/channel-sdk';
+import { InMemorySpeakerHistoryStore, paceAckText, type PaceClock } from '@idaria/channel-sdk';
 import {
   OwnPosts,
   PairingStore,
   TelegramEmitter,
   createTelegramConversationSend,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { BOT_ID, fakeResolver, harness, memoryStore, privateText, recordingApi, speakerA } from './fakes.js';
 

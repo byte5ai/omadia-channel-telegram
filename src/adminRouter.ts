@@ -5,7 +5,7 @@
  * instances, own bearer-token auth.
  *
  * Endpoint surface (under `/api/telegram/admin` after the plugin mounts it):
- *   GET    /accounts           omadia accounts for the picker (kernel, operator session)
+ *   GET    /accounts           idaria accounts for the picker (kernel, operator session)
  *   POST   /pairings           issue a pairing token + QR
  *   GET    /pairings           list pending tokens (no values)
  *   GET    /bindings/dm        list DM bindings
@@ -13,14 +13,14 @@
  *   GET    /bindings/groups    list group activations
  *   DELETE /bindings/groups/:id  deactivate a group
  *
- * Auth (omadia#2355): the operator's omadia session. On a kernel with
+ * Auth (idaria#2355): the operator's idaria session. On a kernel with
  * `ctx.operatorAuth.sessionPrincipal` every request needs a signed-in
  * operator (session cookie, resolved by the kernel); a cross-site write is
  * refused. Only on an older kernel without it does the router fall back to
  * the `telegram_admin_token` bearer from the plugin vault.
  *
  * Account links (ADR-0225): on a kernel with `CoreApi.channelIdentityLinks`
- * a pairing names an omadia account (`userId`), and the kernel validates it
+ * a pairing names an idaria account (`userId`), and the kernel validates it
  * and the operator from the request's session cookie. Without the capability
  * a pairing is a DM allow-list with a free-text note.
  *
@@ -65,7 +65,7 @@ export interface TelegramAdminRouterDeps {
   accountLinks?: AccountLinks;
 }
 
-/** A pairing that links the Telegram account to an omadia account. */
+/** A pairing that links the Telegram account to an idaria account. */
 const LinkBodySchema = z.object({ userId: z.string().min(1).max(256) }).strict();
 /** An allow-list pairing (kernel without account links): free-text note only. */
 const AllowListBodySchema = z.object({
@@ -103,7 +103,7 @@ export function createTelegramAdminRouter(
   });
 
   // -------------------------------------------------------------------
-  // GET /accounts — the omadia accounts a pairing may link to. Read from
+  // GET /accounts — the idaria accounts a pairing may link to. Read from
   // the kernel under the operator's own session; 403 without one.
   // -------------------------------------------------------------------
   router.get('/accounts', async (req: Request, res: Response) => {
@@ -179,7 +179,7 @@ export function createTelegramAdminRouter(
       }
       const binding = await deps.pairingStore.getDmBinding(parse.data);
       // A linked account is unlinked in the kernel first: a revoked pairing
-      // must not leave the Telegram account running as the omadia account.
+      // must not leave the Telegram account running as the idaria account.
       if (binding?.accountLinked && deps.accountLinks) {
         const unlinked = await deps.accountLinks.unlink(req.headers.cookie, {
           channelType: TELEGRAM_LINK_CHANNEL_TYPE,
@@ -308,7 +308,7 @@ function isCrossSiteWrite(req: Request): boolean {
   }
 }
 
-/** omadia#2355 — operator session when the kernel offers it, else the vault bearer. */
+/** idaria#2355 — operator session when the kernel offers it, else the vault bearer. */
 export function createAdminAuth(
   deps: Pick<TelegramAdminRouterDeps, 'operatorOf' | 'adminToken'>,
 ): (req: Request, res: Response, next: NextFunction) => void {

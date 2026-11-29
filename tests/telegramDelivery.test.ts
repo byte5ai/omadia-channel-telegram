@@ -1,5 +1,5 @@
 /**
- * byte5ai/omadia#1989, #2000, #1999: long answers arrive in parts, a failed
+ * byte5ai/idaria#1989, #2000, #1999: long answers arrive in parts, a failed
  * turn shows a fixed notice for its kind, and a file the bot cannot read is
  * named to the person and noted in the turn.
  */
@@ -14,7 +14,7 @@ import {
   isEntityParseError,
   markdownToTelegramHtml,
   splitForTelegram,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { harness, privateText, speakerA } from './fakes.js';
 

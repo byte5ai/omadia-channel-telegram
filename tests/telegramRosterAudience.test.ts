@@ -12,7 +12,7 @@ import {
   GroupMemberTracker,
   MAX_VERIFIED_MEMBERS,
   TelegramRosterProvider,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 const CHAT = -100123;
 const BOT = 999;

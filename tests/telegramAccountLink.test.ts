@@ -1,6 +1,6 @@
 /**
- * byte5ai/omadia#1995 (ADR-0225 / ADR-0280) — a pairing links the Telegram
- * account to an omadia account through the kernel: the admin API asks the
+ * byte5ai/idaria#1995 (ADR-0225 / ADR-0280) — a pairing links the Telegram
+ * account to an idaria account through the kernel: the admin API asks the
  * kernel to offer the link, `/start <token>` redeems it for the sender.
  */
 import { describe, it } from 'node:test';
@@ -14,12 +14,12 @@ import {
   PairingStore,
   PairingTokenRegistry,
   type AccountLinks,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { harness, memoryStore, privateText } from './fakes.js';
 
 const ANNA = '7d1c2b3a-0000-4000-8000-00000000a001';
-const COOKIE = 'omadia_session=valid';
+const COOKIE = 'idaria_session=valid';
 const ADMIN_TOKEN = 'admin-token';
 
 interface LinkCalls {
@@ -68,7 +68,7 @@ describe('#1995 — /start links the sender to the offered account', () => {
     const binding = await h.pairingStore.getDmBinding(4711);
     assert.equal(binding?.accountLinked, true);
     assert.equal(binding?.harnessIdentityId, ANNA);
-    assert.match(String(h.api.sent.at(-1)?.params['text']), /mit dem omadia-Konto von Anna verbunden/);
+    assert.match(String(h.api.sent.at(-1)?.params['text']), /mit dem idaria-Konto von Anna verbunden/);
     // The person can chat now, and the turn still carries the channel id.
     await h.bot.handleUpdate(privateText('Hallo', 4711));
     assert.equal(h.turns.at(-1)?.userId, 'telegram:4711');

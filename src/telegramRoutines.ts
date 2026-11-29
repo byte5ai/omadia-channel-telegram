@@ -16,8 +16,8 @@
  *    only while that bot is still the agent's.
  */
 
-import { isNoReply } from '@omadia/channel-sdk';
-import type { RoutinesIntegration, RoutineTurnRunner } from '@omadia/plugin-api';
+import { isNoReply } from '@idaria/channel-sdk';
+import type { RoutinesIntegration, RoutineTurnRunner } from '@idaria/plugin-api';
 
 import { blockedReason, parseChatId, type TelegramBotLookup } from './telegramSend.js';
 

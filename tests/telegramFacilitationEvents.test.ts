@@ -9,8 +9,8 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import type { ConversationMessageEvent } from '@omadia/channel-sdk';
-import { TelegramConversationMessages, type TelegramBotOptions } from '@omadia/channel-telegram';
+import type { ConversationMessageEvent } from '@idaria/channel-sdk';
+import { TelegramConversationMessages, type TelegramBotOptions } from '@idaria/channel-telegram';
 
 import { BOT_ID, BOT_USERNAME, groupText, harness, privateText, speakerA } from './fakes.js';
 

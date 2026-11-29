@@ -13,7 +13,7 @@
  * immediately and are persisted in order in the background.
  */
 
-import type { SpeakerHistoryStore } from '@omadia/channel-sdk';
+import type { SpeakerHistoryStore } from '@idaria/channel-sdk';
 
 import type { MemoryStoreShim } from './kernel-types.js';
 

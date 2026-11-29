@@ -1,6 +1,6 @@
 /**
  * Membership events for the kernel (spec 2043 §5.5 "membership changes",
- * byte5ai/omadia-channel-telegram#8): a person who joins an activated group
+ * byte5ai/idaria-channel-telegram#8): a person who joins an activated group
  * becomes a participant, a person who leaves becomes `left`.
  *
  * Sources, as Telegram delivers them:
@@ -21,7 +21,7 @@
  * fire-and-forget; a failure never breaks the update that carried it.
  */
 
-import type { ChannelUserRef, ConversationMembershipEvent } from '@omadia/channel-sdk';
+import type { ChannelUserRef, ConversationMembershipEvent } from '@idaria/channel-sdk';
 
 import type { TelegramChat, TelegramUser } from './telegramBot.js';
 

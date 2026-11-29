@@ -9,8 +9,8 @@ import {
   type TelegramApiClient,
   type TelegramBotOptions,
   type TelegramUpdate,
-} from '@omadia/channel-telegram';
-import type { SemanticAnswer } from '@omadia/channel-sdk';
+} from '@idaria/channel-telegram';
+import type { SemanticAnswer } from '@idaria/channel-sdk';
 
 export type MemoryStoreLike = ConstructorParameters<typeof PairingStore>[0];
 

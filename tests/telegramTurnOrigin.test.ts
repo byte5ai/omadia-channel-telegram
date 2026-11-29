@@ -1,8 +1,8 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { formatSessionScope, unsharedConversationScope } from '@omadia/channel-sdk';
-import { TELEGRAM_CHANNEL_TYPE, telegramTurnOrigin } from '@omadia/channel-telegram';
+import { formatSessionScope, unsharedConversationScope } from '@idaria/channel-sdk';
+import { TELEGRAM_CHANNEL_TYPE, telegramTurnOrigin } from '@idaria/channel-telegram';
 
 /**
  * W5 memory-ACL (#870 §4, Telegram row) — the Telegram channel states WHERE a

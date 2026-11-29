@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
-// @omadia/channel-telegram — barrel
+// @idaria/channel-telegram — barrel
 // ---------------------------------------------------------------------------
-// Second ChannelPlugin consumer of @omadia/channel-sdk (first: Teams).
+// Second ChannelPlugin consumer of @idaria/channel-sdk (first: Teams).
 // Self-contained: no depends_on chain. Bot token + webhook secret live in
 // the plugin's own vault entry; webhook public base URL is plugin config.
 

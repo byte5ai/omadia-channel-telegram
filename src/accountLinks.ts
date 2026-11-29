@@ -1,5 +1,5 @@
 /**
- * Linking a Telegram account to an omadia account (byte5ai/omadia#1995,
+ * Linking a Telegram account to an idaria account (byte5ai/idaria#1995,
  * ADR-0225 / ADR-0280).
  *
  * The kernel owns the link. This plugin never names the account a turn runs

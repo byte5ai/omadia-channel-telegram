@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { BOT_COMMANDS, registerBotCommands } from '@omadia/channel-telegram';
+import { BOT_COMMANDS, registerBotCommands } from '@idaria/channel-telegram';
 
 describe('native command menu', () => {
   it('registers /agent and /agents, with a German description for German clients', async () => {

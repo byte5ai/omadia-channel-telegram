@@ -2,7 +2,7 @@
  * Agents' own Telegram bots (spec 2042 §5.3, §8 item 20).
  *
  * An operator gives an agent a bot of its own: a token from @BotFather,
- * entered on the agent's page in omadia. The kernel hands it to
+ * entered on the agent's page in idaria. The kernel hands it to
  * {@link createTelegramAgentIdentityProvider} once; this plugin checks it with
  * `getMe`, keeps it in its own vault (`agent_bot_token_<botId>`), starts the
  * bot and returns its routing key `tg:<botId>`. The kernel stores (agent,
@@ -22,7 +22,7 @@ import type {
   ConversationRoster,
   ConversationRosterProvider,
   ConversationRosterRequest,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 import { errorMessage, type TelegramBotRuntime } from './botRuntime.js';
 import { telegramBotKey } from './conversationMessages.js';

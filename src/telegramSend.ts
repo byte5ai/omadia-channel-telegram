@@ -1,6 +1,6 @@
 /**
  * What this plugin hands the kernel to post on an agent's behalf (spec 2042
- * criterion 30, byte5ai/omadia#2043): a conversation send (post INTO a chat)
+ * criterion 30, byte5ai/idaria#2043): a conversation send (post INTO a chat)
  * and a targeted send (a DM to one person).
  *
  * The kernel takes no provider's word for granted: it sends as a named
@@ -47,8 +47,8 @@ import type {
   TargetedDeliveryOutcome,
   TargetedMessage,
   TargetedSendProvider,
-} from '@omadia/channel-sdk';
-import type { ConversationReaction } from '@omadia/plugin-api';
+} from '@idaria/channel-sdk';
+import type { ConversationReaction } from '@idaria/plugin-api';
 
 import type { PairingStore } from './pairingStore.js';
 import type { TelegramApiClient } from './telegramBot.js';
@@ -332,7 +332,7 @@ class TelegramPoster {
 /**
  * Several options may be chosen (an approval vote). Read structurally: the
  * field is in `TargetedPoll` only since plugin-api 1.84.0 / channel-sdk 0.3.10
- * (omadia#2155); an older kernel never sets it and every poll stays single
+ * (idaria#2155); an older kernel never sets it and every poll stays single
  * choice.
  */
 export function isMultipleAnswers(poll: NonNullable<TargetedMessage['poll']>): boolean {

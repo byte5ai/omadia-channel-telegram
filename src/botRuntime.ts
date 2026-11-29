@@ -17,8 +17,8 @@
 import { attachmentReaderOf } from './attachmentDelivery.js';
 import { createHmac } from 'node:crypto';
 
-import type { MemoryStore, RoutinesIntegration } from '@omadia/plugin-api';
-import { InMemoryConversationHistoryStore, type ConversationMessageEvent, type CoreApi } from '@omadia/channel-sdk';
+import type { MemoryStore, RoutinesIntegration } from '@idaria/plugin-api';
+import { InMemoryConversationHistoryStore, type ConversationMessageEvent, type CoreApi } from '@idaria/channel-sdk';
 
 import type { ChannelRouteLookup } from './agentResolution.js';
 import { TelegramConversationMessages, telegramBotKey } from './conversationMessages.js';

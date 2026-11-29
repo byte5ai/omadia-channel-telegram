@@ -27,7 +27,7 @@ export interface PairingToken {
   harnessIdentityLabel: string;
   /**
    * The kernel's link offer (ADR-0225). Present when the operator picked an
-   * omadia account: `/start <token>` redeems it and links the sender to that
+   * idaria account: `/start <token>` redeems it and links the sender to that
    * account. Absent: the pairing only allows the account to chat.
    */
   linkOfferId?: string;

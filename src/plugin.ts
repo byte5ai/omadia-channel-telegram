@@ -24,15 +24,15 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import express, { Router } from 'express';
-import type { PluginContext, MemoryStore, RoutinesIntegration } from '@omadia/plugin-api';
+import type { PluginContext, MemoryStore, RoutinesIntegration } from '@idaria/plugin-api';
 import { createTelegramProactiveSend, ROUTINES_INTEGRATION_SERVICE, TELEGRAM_ROUTINE_CHANNEL } from './telegramRoutines.js';
 import {
   CHANNEL_RESOLVER_SERVICE,
   resolveChannelRoute,
   type ChannelHandle,
   type CoreApi,
-} from '@omadia/channel-sdk';
-import type { ChatAgentBundle } from '@omadia/orchestrator';
+} from '@idaria/channel-sdk';
+import type { ChatAgentBundle } from '@idaria/orchestrator';
 
 import type { TurnContextModule } from './kernel-types.js';
 import { accountLinksOf } from './accountLinks.js';
@@ -61,7 +61,7 @@ import type { ChannelRouteLookup } from './agentResolution.js';
 import { createTelegramConversationSend, createTelegramTargetedSend } from './telegramSend.js';
 import { TELEGRAM_CHANNEL_TYPE, TelegramApiClient } from './telegramBot.js';
 import { createTelegramChannelDirectory } from './channelKeyDirectory.js';
-import type { ChannelKeyDirectory } from '@omadia/channel-sdk';
+import type { ChannelKeyDirectory } from '@idaria/channel-sdk';
 
 /** Kernel service that aggregates every channel's `ChannelKeyDirectory` (#2001). */
 const CHANNEL_DIRECTORY_SERVICE = 'channelDirectoryRegistry';
@@ -93,7 +93,7 @@ export async function activate(
   // via ctx.services. The kernel publishes 'turnContext' early in main()
   // (its AsyncLocalStorage namespace must be the SAME instance the
   // orchestrator plugin uses); 'memoryStore' is published by the
-  // @omadia/memory plugin during tool-runtime activation.
+  // @idaria/memory plugin during tool-runtime activation.
   const turnContext = ctx.services.get<TurnContextModule>('turnContext');
   if (!turnContext) {
     throw new Error(
@@ -103,7 +103,7 @@ export async function activate(
   const memoryStore = ctx.services.get<MemoryStore>('memoryStore');
   if (!memoryStore) {
     throw new Error(
-      "memoryStore service not published — @omadia/memory must be active before this channel (declare 'memoryStore@1' in requires).",
+      "memoryStore service not published — @idaria/memory must be active before this channel (declare 'memoryStore@1' in requires).",
     );
   }
   // Triggers and routines (spec 2042 §5.12): published by the kernel only
@@ -154,7 +154,7 @@ export async function activate(
   // members seen, DM bindings, pairing tokens, who spoke where.
   const memberTracker = new GroupMemberTracker(memoryStore);
   const pairingTokens = new PairingTokenRegistry();
-  // ADR-0225 — the kernel links a paired Telegram account to an omadia
+  // ADR-0225 — the kernel links a paired Telegram account to an idaria
   // account; an older kernel leaves pairing an allow-list.
   const accountLinks = accountLinksOf(core);
   core.log(
@@ -262,7 +262,7 @@ export async function activate(
   //
   // Through `ctx.routes` with `auth: 'custom'`, at exactly the two prefixes
   // the manifest declares in `permissions.public_paths`: Telegram sends no
-  // omadia session, so the kernel serves these only as granted public paths,
+  // idaria session, so the kernel serves these only as granted public paths,
   // and only a prefix registered through `ctx.routes` can be one. Each
   // handler checks Telegram's secret header before it reads an update.
   const disposeWebhookRoutes = [
@@ -338,8 +338,8 @@ export async function activate(
   // telegram_admin_token); without one a random token is generated and kept
   // in the vault. It is never logged (live finding 2026-11-23): an operator
   // sets their own in the plugin settings to reach the admin UI or rotate it.
-  // omadia#2355 — on a kernel that resolves operator sessions for plugins the
-  // admin surface uses the operator's omadia session; the bearer token is only
+  // idaria#2355 — on a kernel that resolves operator sessions for plugins the
+  // admin surface uses the operator's idaria session; the bearer token is only
   // the fallback for older kernels (and is then generated as before).
   const sessionPrincipal = ctx.operatorAuth?.sessionPrincipal?.bind(ctx.operatorAuth);
   const operatorOf = sessionPrincipal
@@ -411,7 +411,7 @@ export async function activate(
     core.log(
       'info',
       operatorOf
-        ? `telegram admin UI at ${WEBHOOK_PATH_PREFIX}/admin/ui/ — uses the operator's omadia session (omadia#2355).`
+        ? `telegram admin UI at ${WEBHOOK_PATH_PREFIX}/admin/ui/ — uses the operator's idaria session (idaria#2355).`
         : `telegram admin UI login at ${WEBHOOK_PATH_PREFIX}/admin/ui/ — the token is the "Admin-Token" setup field (vault key telegram_admin_token); set or rotate it in the plugin settings.`,
     );
   } else if (!operatorOf && !adminToken) {
@@ -426,7 +426,7 @@ export async function activate(
     );
   }
 
-  // byte5ai/omadia#2001 — list the routable keys on /operator/channels, so an
+  // byte5ai/idaria#2001 — list the routable keys on /operator/channels, so an
   // agent can be bound to a Telegram chat from the UI. Optional: a kernel
   // without the registry still routes, the page just shows no Telegram row.
   const directoryRegistry = ctx.services.get<ChannelDirectoryRegistryLike>(CHANNEL_DIRECTORY_SERVICE);

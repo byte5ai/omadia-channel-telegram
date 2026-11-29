@@ -1,12 +1,12 @@
 /**
- * byte5ai/omadia#1993 — an agent's file reaches the chat as an upload when
+ * byte5ai/idaria#1993 — an agent's file reaches the chat as an upload when
  * the kernel can read it; a foreign URL goes by URL; a file that arrives in
  * no way is named to the person and noted in the history.
  */
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { TelegramApiClient, TelegramEmitter, attachmentReaderOf, type AttachmentReadResult } from '@omadia/channel-telegram';
+import { TelegramApiClient, TelegramEmitter, attachmentReaderOf, type AttachmentReadResult } from '@idaria/channel-telegram';
 
 import { harness, privateText, recordingApi, speakerA } from './fakes.js';
 

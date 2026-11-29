@@ -1,4 +1,4 @@
-# AGENTS.md — omadia-channel-telegram
+# AGENTS.md — idaria-channel-telegram
 
 Rules for coding agents working in this repository.
 
@@ -8,7 +8,7 @@ Rules for coding agents working in this repository.
   `manifest.yaml`, and do not publish. The coordinator releases: add your
   change under `## Unreleased` in `CHANGELOG.md` and suggest the next version
   in the PR body.
-- Kernel contract changes (`@omadia/channel-sdk`, `@omadia/plugin-api`) land
+- Kernel contract changes (`@idaria/channel-sdk`, `@idaria/plugin-api`) land
   in the kernel first; name the kernel PR and the package versions a change
   depends on in the CHANGELOG entry and the PR body.
 
@@ -19,7 +19,7 @@ the built `dist/`, so build first).
 
 ## Decisions
 
-### Bot reactions (spec 2043 §5.14, ADR 0027, byte5ai/omadia#2151)
+### Bot reactions (spec 2043 §5.14, ADR 0027, byte5ai/idaria#2151)
 
 - The conversation send provider declares `supports.reactions: true` and
   implements `react`. Kernel reaction `acknowledge` = Telegram 👍.
@@ -56,7 +56,7 @@ the built `dist/`, so build first).
   - Native polls on the conversation send only (targeted DMs stay text). Text
     first, then a non-anonymous poll, single choice unless the kernel sets
     `multipleAnswers` (read structurally, plugin-api 1.84.0 / channel-sdk
-    0.3.10, omadia#2155; answers then carry `{ optionIds }`). No guessing from
+    0.3.10, idaria#2155; answers then carry `{ optionIds }`). No guessing from
     the hint text: on an older kernel approval polls are single choice. A
     poll Telegram refuses after the text is out is followed by the options as
     text and reported delivered without `cardMessageId`. Labels are clipped
@@ -71,7 +71,7 @@ the built `dist/`, so build first).
   - Images are downloaded only after the activation, mention and engine
     gates: a group message not meant for the bot is never fetched.
   - Private turns state `TurnOrigin.replyToMessageId` (channel-sdk 0.3.11 /
-    plugin-api 1.85.0, omadia#2157) in the id format sends report as
+    plugin-api 1.85.0, idaria#2157) in the id format sends report as
     `messageId`, so a reply to a reminder matches.
   - Membership events: one `TelegramMembershipEvents` per installation, so a
     change seen by several bots or by notice and `chat_member` goes out once

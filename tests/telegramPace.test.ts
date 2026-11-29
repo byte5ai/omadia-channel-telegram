@@ -7,8 +7,8 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { paceAckText, type PaceClock } from '@omadia/channel-sdk';
-import { TELEGRAM_PACE_PROFILE } from '@omadia/channel-telegram';
+import { paceAckText, type PaceClock } from '@idaria/channel-sdk';
+import { TELEGRAM_PACE_PROFILE } from '@idaria/channel-telegram';
 
 import { fakeResolver, harness, privateText, speakerA } from './fakes.js';
 

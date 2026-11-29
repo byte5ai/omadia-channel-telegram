@@ -1,31 +1,43 @@
 # Changelog
 
+## 0.10.0
+
+<!-- rebrand-keep:start -->
+### Product rename omadia -> idaria
+
+- The plugin id is now `@idaria/channel-telegram` (was `@omadia/channel-telegram`). Hard cut, no alias for the old id.
+- Peer/dev dependencies moved from `@omadia/{plugin-api,channel-sdk}` to `@idaria/*`; `tsconfig` paths, test bundle externals and the hub URL (`https://hub.idaria.ai`) follow.
+- The default of the setup field `system_name` (and `DEFAULT_SYSTEM_NAME`) is now `idaria` (was `omadia`). An install that stored the old default keeps it until the operator clears or changes the field.
+- Memory tree `pairings` (`/memories/pairings/…`) is unchanged; the kernel binds this legacy tree to the plugin id, so the instance migration moves it to `@idaria/channel-telegram`.
+<!-- rebrand-keep:end -->
+- Unchanged: behaviour, setup fields, routes and webhook paths.
+
 ## 0.9.1
 
-- **The admin UI uses the operator's omadia session** (byte5ai/omadia#2355). On a kernel with
+- **The admin UI uses the operator's idaria session** (byte5ai/idaria#2355). On a kernel with
   `ctx.operatorAuth.sessionPrincipal` the admin API authenticates with the session cookie the
   kernel resolves; no `telegram_admin_token` is asked for or generated, and a cross-site write is
   refused (403). Kernels without it keep the bearer token and its login form.
-- **Directory people in the picker** (byte5ai/omadia#2335, omadia ADR-0300). On a kernel with the
+- **Directory people in the picker** (byte5ai/idaria#2335, idaria ADR-0300). On a kernel with the
   Entra directory the account picker also lists colleagues without a web login
   (`kind: 'person'`, value `directory:<id>`), marked "Verzeichnis, ohne Web-Login". The value is
   passed to the kernel unchanged.
 
 ## 0.9.0
 
-- **Pairing links the Telegram account to a real omadia account** (byte5ai/omadia#1995, omadia ADR-0225 / ADR-0280). Needs kernel PR byte5ai/omadia#2325 (channel-sdk 0.3.19, plugin-api 1.107.0) for the link; older kernels keep the allow-list.
-  - **Admin UI.** On a kernel with `CoreApi.channelIdentityLinks` (channel-sdk 0.3.19) the pairing form is a picker of the active omadia accounts (`GET /api/telegram/admin/accounts`, read from the kernel under the operator's own session). `POST /pairings` takes `{ userId }`; the kernel checks the account and the operator and returns a single-use link offer, which the pairing token carries. The free-text form is refused on such a kernel.
-  - **`/start <token>`.** The bot redeems the offer with the sender Telegram attested (`telegram:<id>`, the id its turns carry). Linked: the welcome says the account is connected to the omadia account of <name>, and the kernel runs the person's turns as that account. Refused (offer used or expired, account disabled): nothing is paired and the person is asked for a new link.
-  - **Revoking** a linked DM binding unlinks it in the kernel first; without a valid operator session the binding stays (403). The DM table shows "verbunden mit omadia-Konto …" or "nur Freigabe".
+- **Pairing links the Telegram account to a real idaria account** (byte5ai/idaria#1995, idaria ADR-0225 / ADR-0280). Needs kernel PR byte5ai/idaria#2325 (channel-sdk 0.3.19, plugin-api 1.107.0) for the link; older kernels keep the allow-list.
+  - **Admin UI.** On a kernel with `CoreApi.channelIdentityLinks` (channel-sdk 0.3.19) the pairing form is a picker of the active idaria accounts (`GET /api/telegram/admin/accounts`, read from the kernel under the operator's own session). `POST /pairings` takes `{ userId }`; the kernel checks the account and the operator and returns a single-use link offer, which the pairing token carries. The free-text form is refused on such a kernel.
+  - **`/start <token>`.** The bot redeems the offer with the sender Telegram attested (`telegram:<id>`, the id its turns carry). Linked: the welcome says the account is connected to the idaria account of <name>, and the kernel runs the person's turns as that account. Refused (offer used or expired, account disabled): nothing is paired and the person is asked for a new link.
+  - **Revoking** a linked DM binding unlinks it in the kernel first; without a valid operator session the binding stays (403). The DM table shows "verbunden mit idaria-Konto …" or "nur Freigabe".
   - **Older kernels.** The capability is feature-detected (structural mirror in `accountLinks.ts`). Without it the pairing stays the 0.8 DM allow-list with a free-text note, and no text claims a link.
   - Memory tiers stay keyed per channel; a linked account does not see the web user's memory (ADR-0225).
 
 ## 0.8.1
 
-- **Declares its memory tree.** The manifest declares `permissions.memory.trees: ["pairings"]` (omadia ADR-0256, byte5ai/omadia#2232). On a kernel with ADR-0256, a plugin's `memoryStore@1` changes only the top-level trees it declares and owns, so no other plugin can read or rewrite `/memories/pairings/*`. Older kernels ignore the field, and ADR-0256's kernel keeps `pairings` for this plugin through a dated legacy row until this release is installed, so install order does not matter.
-- **The agent's files arrive** (byte5ai/omadia#1993).
+- **Declares its memory tree.** The manifest declares `permissions.memory.trees: ["pairings"]` (idaria ADR-0256, byte5ai/idaria#2232). On a kernel with ADR-0256, a plugin's `memoryStore@1` changes only the top-level trees it declares and owns, so no other plugin can read or rewrite `/memories/pairings/*`. Older kernels ignore the field, and ADR-0256's kernel keeps `pairings` for this plugin through a dated legacy row until this release is installed, so install order does not matter.
+- **The agent's files arrive** (byte5ai/idaria#1993).
   - **The problem.** The channel sent every attachment by URL. Telegram cannot fetch a `localhost` URL, and with `sendDocument` it fetches only GIF, PDF and ZIP. So Excel and Word files never arrived, and with the default base URL no diagram did either. The answer still said "here is your file".
-  - **How files are sent now.** On a kernel with the attachment read seam (`CoreApi.readAttachment`, channel-sdk 0.3.16, omadia ADR-0222, byte5ai/omadia#2257), a file the kernel serves is read as bytes and uploaded as multipart. JPEG, PNG and WebP up to 10 MB are sent as a photo, everything else as a document. A URL that is not the kernel's is still sent by URL.
+  - **How files are sent now.** On a kernel with the attachment read seam (`CoreApi.readAttachment`, channel-sdk 0.3.16, idaria ADR-0222, byte5ai/idaria#2257), a file the kernel serves is read as bytes and uploaded as multipart. JPEG, PNG and WebP up to 10 MB are sent as a photo, everything else as a document. A URL that is not the kernel's is still sent by URL.
   - **When a file cannot be sent.** If a file does not arrive in any of these ways, the person gets one notice naming the missing files ("Die Datei „…“ konnte nicht zugestellt werden."). The turn history notes `[attachment not delivered: "<name>"]`, so the agent does not refer to the file as delivered.
   - **Captions** are cut to stay within Telegram's 1024-character caption limit. If Telegram refuses a caption's HTML, the file is sent again once with the caption as plain text, so a caption never costs the file.
   - **The notice names the file by the kernel's file name**, otherwise by an alt text that is a file name, otherwise by the end of the URL.
@@ -34,16 +46,16 @@
 
 ## 0.8.0
 
-- **Long answers arrive in parts** (byte5ai/omadia#1989). An answer over Telegram's 4096-character limit was refused ("message is too long") and the fallback to plain text failed the same way, so the person got an error instead of the answer. The emitter now cuts the text before converting it to HTML, at a paragraph, line or space; every part is valid HTML on its own, and a code block across a cut is closed and opened again. Attachments follow the last part. Only an entity error ("can't parse entities") falls back to plain text now; any other refusal is not retried as plain text. A part never is an empty code block, and text that cannot be cut into valid HTML parts (a long fence line full of `<`) goes out as escaped plain text instead of failing.
-- **A failed turn shows a fixed notice, never the error** (byte5ai/omadia#2000). The apology used to repeat the error message (provider hosts, Bot API wording) and ended in a double period. It now names the kind in fixed words, in the person's language: the language model is not reachable, the answer could not be delivered, or something went wrong. A Bot API call that does not reach Telegram counts as a delivery failure. The full error is logged with the kind.
-- **Files the bot cannot read are named** (byte5ai/omadia#1999). PDF and Office files, HEIC or other image formats sent as a file, images over 5 MB, voice and audio messages, videos and stickers were dropped with a log line only, or answered with "Ich kann derzeit nur Text-Nachrichten und Bilder verarbeiten." even when the file was an image. The person now gets one line per file with the reason (with the hint to send an image as a photo where that helps), and a turn with text carries the note `[attachment could not be read: "<name>" (<mime>): <reason>]` (name and type cleaned of line breaks and brackets, so they cannot add text of their own) so the agent does not answer as if it had seen the file. Reading PDF or Office files needs an attachment seam in the kernel (byte5ai/omadia#1993) and is not part of this change.
-- **Service messages and empty updates get no notice** (byte5ai/omadia#1996). A message without text, image or file (a pinned message, a new chat title) drew the "nur Text-Nachrichten und Bilder" notice in direct chats before the DM policy was checked, so an unpaired user or `dm_policy=disabled` still got an answer. Such a message is now ignored with a log line, and the notice for an unreadable file is sent only after the DM policy and the group gates.
-- **The DM policy fails closed** (byte5ai/omadia#1998). `dm_policy` is now an enum field (`pairing`, `open`, `disabled`) and is read case-insensitively. A missing, blank or unknown value (`Pairing ` with a typo, a cleared field) used to open the bot to everyone; it is now `pairing`, with a warning in the log. Note: an installation from before 0.3 that never had the field and relied on the old `open` fallback is now `pairing`; set `open` explicitly to keep it. The kernel's post-install PATCH does not validate enum values yet (core part of #1998); the plugin's fallback covers that.
-- **START shows the greeting** (byte5ai/omadia#2004). A bare `/start` (the START button) only matched with a trailing space, so it was refused as unpaired or sent to the model. `/start`, `/start <token>`, `/start@<bot>` and `/start@<bot> <token>` are now recognised. A bare `/start` greets and never starts a turn; under `pairing` an unpaired person is told to ask for a pairing link, under `disabled` the bot stays silent. `/start@<bot>` in an activated group greets too.
-- **The group activation notice says what reaches the bot** (byte5ai/omadia#1997). With BotFather privacy mode on (the default) and no admin rights, an @-mention never reaches the bot, but the notice and the setup guide told people to @-mention it. The notice now checks `getMe` (`can_read_all_group_messages`) and the bot's status: with privacy on it names replies to the bot and `/agent@<bot>`, and says how to get @-mentions (`/setprivacy` → Disable, then remove and re-add the bot, or make it an admin); a warning goes to the log. The setup guide and README say the same.
-- **Admin UI texts** (byte5ai/omadia#2002, #2005). The login hint no longer says the token is logged at first boot (it never is since 0.7.4); it points to the "Admin-Token" field in the plugin settings. The page title and login line say omadia instead of "byte5 Harness".
-- **Telegram chats appear in `/operator/channels`** (byte5ai/omadia#2001). The plugin registered no `ChannelKeyDirectory`, so the page listed no Telegram row and an agent could not be bound to a Telegram chat from the UI. It now lists the installation bot (`@<bot>`, every chat of that bot), each activated group (its chat id) and each paired direct chat (the person's chat id): the keys a turn is resolved on. An agent's own bot is not listed, it already is its agent. Needs the kernel's `channelDirectoryRegistry@1` (declared optional); without it routing works as before. The page's empty-state text is a kernel change (core part of #2001).
-- **The pairing no longer claims a link it does not make** (byte5ai/omadia#1995). The welcome said "Du bist verbunden als <name>", but a pairing binds the chat to no omadia user: turns run as the Telegram user, and the identity ID is a free-text note. omadia decided that a pairing should link to a real user, with the link owned by the kernel (ADR-0225, Proposed). Until that kernel seam exists, the welcome says the account is now allowed to chat (pairing "<label>"), and the admin UI calls the field a free label ("Kennung"), not "Harness Identity ID" (rest of #2005). The README describes the pairing as a DM allow-list.
+- **Long answers arrive in parts** (byte5ai/idaria#1989). An answer over Telegram's 4096-character limit was refused ("message is too long") and the fallback to plain text failed the same way, so the person got an error instead of the answer. The emitter now cuts the text before converting it to HTML, at a paragraph, line or space; every part is valid HTML on its own, and a code block across a cut is closed and opened again. Attachments follow the last part. Only an entity error ("can't parse entities") falls back to plain text now; any other refusal is not retried as plain text. A part never is an empty code block, and text that cannot be cut into valid HTML parts (a long fence line full of `<`) goes out as escaped plain text instead of failing.
+- **A failed turn shows a fixed notice, never the error** (byte5ai/idaria#2000). The apology used to repeat the error message (provider hosts, Bot API wording) and ended in a double period. It now names the kind in fixed words, in the person's language: the language model is not reachable, the answer could not be delivered, or something went wrong. A Bot API call that does not reach Telegram counts as a delivery failure. The full error is logged with the kind.
+- **Files the bot cannot read are named** (byte5ai/idaria#1999). PDF and Office files, HEIC or other image formats sent as a file, images over 5 MB, voice and audio messages, videos and stickers were dropped with a log line only, or answered with "Ich kann derzeit nur Text-Nachrichten und Bilder verarbeiten." even when the file was an image. The person now gets one line per file with the reason (with the hint to send an image as a photo where that helps), and a turn with text carries the note `[attachment could not be read: "<name>" (<mime>): <reason>]` (name and type cleaned of line breaks and brackets, so they cannot add text of their own) so the agent does not answer as if it had seen the file. Reading PDF or Office files needs an attachment seam in the kernel (byte5ai/idaria#1993) and is not part of this change.
+- **Service messages and empty updates get no notice** (byte5ai/idaria#1996). A message without text, image or file (a pinned message, a new chat title) drew the "nur Text-Nachrichten und Bilder" notice in direct chats before the DM policy was checked, so an unpaired user or `dm_policy=disabled` still got an answer. Such a message is now ignored with a log line, and the notice for an unreadable file is sent only after the DM policy and the group gates.
+- **The DM policy fails closed** (byte5ai/idaria#1998). `dm_policy` is now an enum field (`pairing`, `open`, `disabled`) and is read case-insensitively. A missing, blank or unknown value (`Pairing ` with a typo, a cleared field) used to open the bot to everyone; it is now `pairing`, with a warning in the log. Note: an installation from before 0.3 that never had the field and relied on the old `open` fallback is now `pairing`; set `open` explicitly to keep it. The kernel's post-install PATCH does not validate enum values yet (core part of #1998); the plugin's fallback covers that.
+- **START shows the greeting** (byte5ai/idaria#2004). A bare `/start` (the START button) only matched with a trailing space, so it was refused as unpaired or sent to the model. `/start`, `/start <token>`, `/start@<bot>` and `/start@<bot> <token>` are now recognised. A bare `/start` greets and never starts a turn; under `pairing` an unpaired person is told to ask for a pairing link, under `disabled` the bot stays silent. `/start@<bot>` in an activated group greets too.
+- **The group activation notice says what reaches the bot** (byte5ai/idaria#1997). With BotFather privacy mode on (the default) and no admin rights, an @-mention never reaches the bot, but the notice and the setup guide told people to @-mention it. The notice now checks `getMe` (`can_read_all_group_messages`) and the bot's status: with privacy on it names replies to the bot and `/agent@<bot>`, and says how to get @-mentions (`/setprivacy` → Disable, then remove and re-add the bot, or make it an admin); a warning goes to the log. The setup guide and README say the same.
+- **Admin UI texts** (byte5ai/idaria#2002, #2005). The login hint no longer says the token is logged at first boot (it never is since 0.7.4); it points to the "Admin-Token" field in the plugin settings. The page title and login line say idaria instead of "byte5 Harness".
+- **Telegram chats appear in `/operator/channels`** (byte5ai/idaria#2001). The plugin registered no `ChannelKeyDirectory`, so the page listed no Telegram row and an agent could not be bound to a Telegram chat from the UI. It now lists the installation bot (`@<bot>`, every chat of that bot), each activated group (its chat id) and each paired direct chat (the person's chat id): the keys a turn is resolved on. An agent's own bot is not listed, it already is its agent. Needs the kernel's `channelDirectoryRegistry@1` (declared optional); without it routing works as before. The page's empty-state text is a kernel change (core part of #2001).
+- **The pairing no longer claims a link it does not make** (byte5ai/idaria#1995). The welcome said "Du bist verbunden als <name>", but a pairing binds the chat to no idaria user: turns run as the Telegram user, and the identity ID is a free-text note. idaria decided that a pairing should link to a real user, with the link owned by the kernel (ADR-0225, Proposed). Until that kernel seam exists, the welcome says the account is now allowed to chat (pairing "<label>"), and the admin UI calls the field a free label ("Kennung"), not "Harness Identity ID" (rest of #2005). The README describes the pairing as a DM allow-list.
 
 ## 0.7.5
 
@@ -61,7 +73,7 @@
 ## 0.7.2
 
 - **System name in the bot's own texts.** A new setup field `system_name`
-  (default `omadia`) names the system in the pairing welcome ("Willkommen zum
+  (default `idaria`) names the system in the pairing welcome ("Willkommen zum
   <Name> System" / "Welcome to the <Name> system", then the connected
   identity), the bare `/start` greeting, the refusal for an unpaired DM and
   the group-activation notice. The hard-coded "byte5 Harness" is gone. The
@@ -73,7 +85,7 @@
   auth.missing`, so neither the installation's bot nor an agent bot ever
   received a message. The operator grants the two paths on the plugin page.
   The setup help now says the base URL is the middleware's origin, not the
-  web UI's (found live, omadia-channel-telegram#8).
+  web UI's (found live, idaria-channel-telegram#8).
 
 ## 0.7.1
 
@@ -81,14 +93,14 @@ User-visible texts no longer say "Orchestrator" (spec 2042 §6 criterion 12, `do
 
 ## 0.7.0
 
-Native facilitators in Telegram (byte5ai/omadia-channel-telegram#8, epic
-byte5ai/omadia#2043, spec §5.3, §5.5, §6.4). Uses only contracts already in
-`@omadia/channel-sdk` 0.3.9 / `@omadia/plugin-api` 1.82.0
+Native facilitators in Telegram (byte5ai/idaria-channel-telegram#8, epic
+byte5ai/idaria#2043, spec §5.3, §5.5, §6.4). Uses only contracts already in
+`@idaria/channel-sdk` 0.3.9 / `@idaria/plugin-api` 1.82.0
 (`registerReadinessProvider`, `registerMeetingSourceProvider`,
 `emitConversationEvent`, `SendPoll`); every one is feature-detected.
 Two later kernel fields are read structurally when present:
-`SendPoll.multipleAnswers` (plugin-api 1.84.0, omadia#2155) and the private
-turn's `TurnOrigin.replyToMessageId` (channel-sdk 0.3.11, omadia#2157).
+`SendPoll.multipleAnswers` (plugin-api 1.84.0, idaria#2155) and the private
+turn's `TurnOrigin.replyToMessageId` (channel-sdk 0.3.11, idaria#2157).
 Suggested version: 0.7.0.
 
 - **Readiness** per bot and group: activated, member, may post, receives every
@@ -103,7 +115,7 @@ Suggested version: 0.7.0.
   maps). Retracted votes and anonymous administrators are not reported.
 - **Approval votes as multiple-answer polls**: a poll with
   `multipleAnswers: true` (read structurally; plugin-api 1.84.0 /
-  channel-sdk 0.3.10, omadia#2155) is sent with `allows_multiple_answers`
+  channel-sdk 0.3.10, idaria#2155) is sent with `allows_multiple_answers`
   and its answers carry `{ optionIds }`. On an older kernel polls stay single
   choice (README gap table).
 - **Runoff rounds stop the earlier poll**: a new poll of the same step
@@ -119,7 +131,7 @@ Suggested version: 0.7.0.
   30 days or beyond 20 open polls per chat (such a poll is stopped on
   Telegram too); the in-memory cache holds 500.
 - **`replyToMessageId` on private turns** (`TurnOrigin`, channel-sdk 0.3.11 /
-  plugin-api 1.85.0, omadia#2157): a reply to a reminder the bot sent names
+  plugin-api 1.85.0, idaria#2157): a reply to a reminder the bot sent names
   the same id the send reported as `messageId`.
 - **Readiness**: a failing activation lookup is `graph_error` (and no
   capability snapshot) instead of a rejected check; privacy off is
@@ -139,9 +151,9 @@ Suggested version: 0.7.0.
 
 ## 0.6.0
 
-Bot reactions (spec 2043 §5.14, byte5ai/omadia#2061; decision record ADR 0027,
-kernel PR byte5ai/omadia#2151). Needs `@omadia/channel-sdk` 0.3.9 and
-`@omadia/plugin-api` 1.82.0; `compat.core` is now `>=1.82.0 <2.0`.
+Bot reactions (spec 2043 §5.14, byte5ai/idaria#2061; decision record ADR 0027,
+kernel PR byte5ai/idaria#2151). Needs `@idaria/channel-sdk` 0.3.9 and
+`@idaria/plugin-api` 1.82.0; `compat.core` is now `>=1.82.0 <2.0`.
 
 - **A thumbs-up instead of an echo**: the conversation send provider
   implements `react` and declares `supports.reactions: true`. The reaction
@@ -160,7 +172,7 @@ kernel PR byte5ai/omadia#2151). Needs `@omadia/channel-sdk` 0.3.9 and
 
 ## 0.5.0
 
-An agent's own Telegram bot (byte5ai/omadia#2042, spec §5.3, §8 item 20).
+An agent's own Telegram bot (byte5ai/idaria#2042, spec §5.3, §8 item 20).
 Needs a kernel with `registerAgentIdentityProvider` (S7); on an older kernel
 the plugin runs its own bot only, as before.
 
@@ -194,9 +206,9 @@ the plugin runs its own bot only, as before.
 
 ## 0.4.0
 
-Agents as colleagues in Telegram (byte5ai/omadia#2042, issue #7). Needs a
+Agents as colleagues in Telegram (byte5ai/idaria#2042, issue #7). Needs a
 kernel with the speaker, plain-text renderer, decoration registry and pace of
-the 2042 channel SDK (byte5ai/omadia#2045, #2086, #2087); do not install it
+the 2042 channel SDK (byte5ai/idaria#2045, #2086, #2087); do not install it
 before that kernel runs.
 
 - **One emitter, every message attributed** (`TelegramEmitter`). Answers use
@@ -282,7 +294,7 @@ before that kernel runs.
 ## 0.3.0
 
 Telegram supplies the people present for member-scoped memory
-(byte5ai/omadia#1340, context-memory mode `members`):
+(byte5ai/idaria#1340, context-memory mode `members`):
 
 - **Member tracking** (`GroupMemberTracker`). Telegram gives bots no member
   listing. In an activated group, the bot therefore records message senders,
@@ -311,7 +323,7 @@ Telegram supplies the people present for member-scoped memory
 ## 0.2.2
 
 - Declare every capability this channel resolves through `ctx.services.get`
-  (omadia#838), retiring the `@omadia/channel-telegram` row in
+  (idaria#838), retiring the `@idaria/channel-telegram` row in
   `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`. `chatAgent@^1` and
   `memoryStore@^1` sit under `requires:` (both plugin-provided); `turnContext`
   and `channelResolver` under `optional_requires:` (kernel-published / absence

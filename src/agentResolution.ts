@@ -13,7 +13,7 @@ import type {
   ChannelResolveResult,
   ChannelRouteContext,
   SystemNotice,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 import type { ChatAgent } from './kernel-types.js';
 

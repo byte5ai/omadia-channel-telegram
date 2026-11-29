@@ -1,7 +1,7 @@
 /**
  * The system texts of the bot (pairing welcome, bare /start greeting, the
  * refusal for an unpaired DM, the group-activation notice) name the system
- * the operator configured (`system_name`, default "omadia"), never a
+ * the operator configured (`system_name`, default "idaria"), never a
  * hard-coded product name. The welcome after pairing reads
  * "Willkommen zum <Name> System" / "Welcome to the <Name> system", followed
  * by the identity the chat is connected as.
@@ -9,7 +9,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { PairingTokenRegistry, type TelegramUpdate } from '@omadia/channel-telegram';
+import { PairingTokenRegistry, type TelegramUpdate } from '@idaria/channel-telegram';
 
 import { BOT_ID, harness, type Harness } from './fakes.js';
 
@@ -53,9 +53,9 @@ describe('system name in the bot’s system texts', () => {
     assert.match(text, /Anna Example/);
   });
 
-  it('without a configured name the system is called omadia', async () => {
-    assert.match(await pairedWelcome(undefined, 'de'), /^Willkommen zum omadia System/);
-    assert.match(await pairedWelcome('   ', 'de'), /^Willkommen zum omadia System/);
+  it('without a configured name the system is called idaria', async () => {
+    assert.match(await pairedWelcome(undefined, 'de'), /^Willkommen zum idaria System/);
+    assert.match(await pairedWelcome('   ', 'de'), /^Willkommen zum idaria System/);
   });
 
   it('the bare /start greeting and the unpaired refusal name the system', async () => {

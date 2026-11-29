@@ -11,7 +11,7 @@ import {
   PairingStore,
   TelegramConversationRosterProvider,
   TelegramRosterProvider,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { memoryStore } from './fakes.js';
 

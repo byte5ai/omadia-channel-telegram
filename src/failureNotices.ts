@@ -1,5 +1,5 @@
 /**
- * What a person reads when a turn failed (byte5ai/omadia#2000). The notice
+ * What a person reads when a turn failed (byte5ai/idaria#2000). The notice
  * names the kind of failure in fixed words and never repeats the error
  * itself: provider and Bot API errors carry hosts, ids and internal wording
  * that belong in the log, not in the chat. The full error is logged by the

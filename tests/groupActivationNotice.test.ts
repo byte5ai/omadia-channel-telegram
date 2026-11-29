@@ -7,7 +7,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import type { TelegramUpdate } from '@omadia/channel-telegram';
+import type { TelegramUpdate } from '@idaria/channel-telegram';
 
 import { BOT_ID, harness, recordingApi } from './fakes.js';
 

@@ -1,11 +1,11 @@
 /**
- * byte5ai/omadia#1998 (DM policy fails closed), #2004 (bare /start greets),
+ * byte5ai/idaria#1998 (DM policy fails closed), #2004 (bare /start greets),
  * #1997 (activation text names what reaches the bot under privacy mode).
  */
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { pairedWelcomeText, parseDmPolicy, parseStartCommand } from '@omadia/channel-telegram';
+import { pairedWelcomeText, parseDmPolicy, parseStartCommand } from '@idaria/channel-telegram';
 
 import { BOT_ID, BOT_USERNAME, harness, privateText, recordingApi } from './fakes.js';
 
@@ -103,10 +103,10 @@ describe('#1997 — the group activation notice', () => {
   });
 });
 
-describe('#1995 — the pairing welcome claims no link to an omadia user', () => {
+describe('#1995 — the pairing welcome claims no link to an idaria user', () => {
   it('says the account is allowed, not "connected as"', () => {
-    const de = pairedWelcomeText('omadia', 'Anna', 'de');
-    const en = pairedWelcomeText('omadia', 'Anna', 'en');
+    const de = pairedWelcomeText('idaria', 'Anna', 'de');
+    const en = pairedWelcomeText('idaria', 'Anna', 'en');
     assert.match(de, /freigeschaltet/);
     assert.match(en, /may now chat with me/);
     assert.doesNotMatch(de, /verbunden als/i);

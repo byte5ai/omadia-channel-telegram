@@ -11,7 +11,7 @@
  * `sso_unavailable`).
  *
  * Post-S+7.5 cut: `ChatAgent.chat(…)` returns `SemanticAnswer` from
- * `@omadia/channel-sdk`; ChatTurnResult + DiagramAttachment /
+ * `@idaria/channel-sdk`; ChatTurnResult + DiagramAttachment /
  * FollowUpOption / PendingUserChoice / PendingSlotCard / VerifierResultSummary
  * shims are gone. Structural mirror covers only what Telegram still needs
  * from the kernel: ChatParticipants, TurnContext, ConversationHistory, and
@@ -25,7 +25,7 @@ import type {
   Principal,
   ScopeId,
   SemanticAnswer,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 export type {
   SdkFollowUpOption as FollowUpOption,
@@ -115,7 +115,7 @@ export interface ConversationHistoryStore {
  *
  * A shim rather than a re-export for the same reason everything else in this
  * file is one: the plugin is versioned independently of the kernel and installs
- * against whatever `@omadia/channel-sdk` a deployment already ships. A named
+ * against whatever `@idaria/channel-sdk` a deployment already ships. A named
  * import of `TurnOrigin` would make this package fail to build against every
  * SDK released before the type existed; a structural mirror keeps the object
  * assignable the moment the kernel's `ChatTurnInput.origin` lands, and inert
@@ -148,7 +148,7 @@ export interface TurnOriginShim {
   /**
    * The `message_id` the person replied to, on private turns: the same id
    * format the sends report as `messageId`, so a reply to a reminder matches
-   * the send. Since channel-sdk 0.3.11 / plugin-api 1.85.0 (omadia#2157); older kernels ignore it.
+   * the send. Since channel-sdk 0.3.11 / plugin-api 1.85.0 (idaria#2157); older kernels ignore it.
    */
   readonly replyToMessageId?: string;
   /** Who spoke, in the channel's terms. */
@@ -199,7 +199,7 @@ export interface ChatAgent {
 }
 
 // ---------------------------------------------------------------------------
-// MemoryStore — narrow structural mirror of @omadia/plugin-api's
+// MemoryStore — narrow structural mirror of @idaria/plugin-api's
 // MemoryStore (virtual-FS API). The Telegram plugin reads/writes pairing
 // bindings + group activations as JSON files via this shim, never reaching
 // for the kernel/plugin-api type directly. The kernel resolves the concrete

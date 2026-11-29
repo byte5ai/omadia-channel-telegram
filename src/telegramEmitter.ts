@@ -28,7 +28,7 @@ import {
   admitDecorations,
   renderPlainAnswer,
   type SpeakerHistoryStore,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 import { markdownToTelegramHtml } from './markdownToHtml.js';
 import { splitForTelegram, splitPlainText } from './messageSplit.js';
