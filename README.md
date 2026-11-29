@@ -1,11 +1,11 @@
 <div align="center">
 
-# @omadia/channel-telegram
+# @idaria/channel-telegram
 
-### Telegram as a first-class channel for omadia's agents — direct Bot API, plain-text answers, `/agent` selection, no third-party SDK.
+### Telegram as a first-class channel for idaria's agents — direct Bot API, plain-text answers, `/agent` selection, no third-party SDK.
 
-A **Telegram** channel plugin for [omadia](https://github.com/byte5ai/omadia).
-Implements [`@omadia/channel-sdk`](https://github.com/byte5ai/omadia)'s
+A **Telegram** channel plugin for [idaria](https://github.com/byte5ai/idaria).
+Implements [`@idaria/channel-sdk`](https://github.com/byte5ai/idaria)'s
 `ChannelPlugin` contract directly against the Telegram Bot API — webhook with
 optional long-polling fallback, plain-text answers, the native `/agent`
 command, an honest chat-member roster. Self-contained: no `depends_on`
@@ -14,7 +14,7 @@ relationship to other integrations.
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**omadia**](https://github.com/byte5ai/omadia) · [**Website**](https://omadia.ai)
+[**idaria**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai)
 
 </div>
 
@@ -31,18 +31,18 @@ relationship to other integrations.
 | Pace | Typing indicator, one acknowledgement for long work under the agent's name (SDK `runPacedTurn`) |
 | Agent posts | Conversation and targeted send providers (`telegramSend.ts`); the kernel posts cards (and polls in DMs) as text and matches typed answers, the plugin supplies message ids and `created` events (`conversationMessages.ts`); group polls go out as native Telegram polls (`telegramPolls.ts`) |
 | Facilitation | Readiness per bot and group, the group's capability snapshot (`telegramReadiness.ts`), join/leave events (`membershipEvents.ts`) |
-| Pairing | Token-based account pairing (`pairingStore.ts`, `pairingTokens.ts`, `accountLinks.ts`). On a kernel with `CoreApi.channelIdentityLinks` (channel-sdk 0.3.19, omadia ADR-0225/ADR-0280, byte5ai/omadia#1995) the operator picks an omadia account in the admin UI; the kernel checks the account and the operator's session and issues a single-use link offer, and `/start <token>` lets the kernel link the Telegram sender to that account. Turns of a linked account then run as that account (its datasets, its `per_user` MCP tokens); memory stays per channel. Revoking the DM binding unlinks it in the kernel first. On an older kernel the pairing is a DM allow-list with a free-text note: turns run as the Telegram user and the welcome only says the account may chat. |
+| Pairing | Token-based account pairing (`pairingStore.ts`, `pairingTokens.ts`, `accountLinks.ts`). On a kernel with `CoreApi.channelIdentityLinks` (channel-sdk 0.3.19, idaria ADR-0225/ADR-0280, byte5ai/idaria#1995) the operator picks an idaria account in the admin UI; the kernel checks the account and the operator's session and issues a single-use link offer, and `/start <token>` lets the kernel link the Telegram sender to that account. Turns of a linked account then run as that account (its datasets, its `per_user` MCP tokens); memory stays per channel. Revoking the DM binding unlinks it in the kernel first. On an older kernel the pairing is a DM allow-list with a free-text note: turns run as the Telegram user and the welcome only says the account may chat. |
 | DM policy | `dmPolicyGuard.ts` |
 | Admin UI | `adminRouter.ts` + static assets under `ui/`, copied into `dist/` at build time |
 | Delegation | Every user turn delegated to the shared agent runtime (Conductor) |
 
-This channel validates the `@omadia/channel-sdk` contracts against a runtime
+This channel validates the `@idaria/channel-sdk` contracts against a runtime
 with no Bot Framework dependency — it's the SDK's proof that the contract
 isn't Teams-specific.
 
 ## Agents in Telegram
 
-omadia treats agents as colleagues: every message has a speaker, and you can
+idaria treats agents as colleagues: every message has a speaker, and you can
 address a specific agent. This is what that means in Telegram.
 
 ### Own bot per agent
@@ -52,8 +52,8 @@ This plugin runs **the installation's own bot** (the token in its setup) and,
 next to it, **one bot per agent** (spec 2042 §5.3):
 
 1. In @BotFather, `/newbot`, named like the agent (for example "Mira", username
-   `mira_omadia_bot`). Optional: `/setprivacy` → Disable, `/setuserpic`.
-2. In omadia, **Operator → Agents → the agent → Channels → Own bots →
+   `mira_idaria_bot`). Optional: `/setprivacy` → Disable, `/setuserpic`.
+2. In idaria, **Operator → Agents → the agent → Channels → Own bots →
    Telegram**: paste the token and connect.
 
 The kernel hands the token to this plugin once; the plugin checks it with
@@ -68,7 +68,7 @@ with its own derived secret, or long-polling) and returns the routing key
   Mira's own bot;
 - **Mira's answers and posts go out through her bot**, with her name and
   picture from Telegram, and without a name line;
-- a bot the kernel does not know as an agent's identity (removed in omadia)
+- a bot the kernel does not know as an agent's identity (removed in idaria)
   answers only with a short system notice, never as another agent;
 - **group activation is per bot**: the bot speaks in a group once a paired
   person added THAT bot, because who added which bot where is a fact about the
@@ -106,7 +106,7 @@ for another bot). `/agent` and `/agents` are the exception and are let through
 without the suffix: Telegram clients only add `@YourBot` when several bots in
 the group know the command, so requiring it would make `/agent` from the "/"
 menu dead in the usual single-bot group. `/agent@OtherBot` is still ignored.
-With **several** omadia bots in one group, keep BotFather privacy mode **on**
+With **several** idaria bots in one group, keep BotFather privacy mode **on**
 (Telegram then delivers a bare command only to the bot that spoke last) or use
 the `@YourBot` form; with privacy off every bot sees the bare command and each
 answers it.
@@ -179,7 +179,7 @@ plugin has no card code. What it provides for that:
   as well. One person's answers in one poll reach the kernel in the order
   Telegram sent them.
   - **Approval votes**: a poll with `multipleAnswers: true` (plugin-api
-    1.84.0 / channel-sdk 0.3.10, omadia#2155) goes out as a multiple-answer
+    1.84.0 / channel-sdk 0.3.10, idaria#2155) goes out as a multiple-answer
     poll and every answer is `{ optionIds }`. Without the flag a poll is
     single choice.
   - **Runoff rounds**: a poll whose `pollId` shares the step part (everything
@@ -256,7 +256,7 @@ the agent's page, `tg:<botId>`). What the plugin gives the kernel for that:
 |---|---|---|
 | Every group message reaches the facilitator | With privacy mode **on** (BotFather default) a bot gets only commands, replies to it and service messages (no @-mentions) | Make the facilitator's bot an **administrator** of the group (admins get every message), or `/setprivacy` → Disable in @BotFather and then **remove and re-add** the bot (the setting applies from the next join). Readiness says `consent_missing` until one of the two holds; privacy off without admin rights is reported `ready` with `verified: false`, because the Bot API cannot tell whether the bot was re-added, until the bot has read a message in the group that did not address it (process-local proof, gone after a restart or when the bot's membership in the group changes) |
 | Several agent bots in one group with privacy off | Every bot sees every bare `/command` | Use `/command@Bot` (see `/agent` above) |
-| Approval votes as polls | Telegram polls are single or multiple choice; only a kernel with `SendPoll.multipleAnswers` (plugin-api 1.84.0, omadia#2155) says which | With the flag: a multiple-answer poll. **On an older kernel every poll is single choice, so in an approval vote one tap replaces a written multi-option ballot**; there is no robust signal in the poll itself (the hint text is not one), so write several approvals instead of tapping |
+| Approval votes as polls | Telegram polls are single or multiple choice; only a kernel with `SendPoll.multipleAnswers` (plugin-api 1.84.0, idaria#2155) says which | With the flag: a multiple-answer poll. **On an older kernel every poll is single choice, so in an approval vote one tap replaces a written multi-option ballot**; there is no robust signal in the poll itself (the hint text is not one), so write several approvals instead of tapping |
 | Ranked and other votes as polls | Telegram has no ranked poll | The facilitator posts no poll for them; the ballot is written in the chat |
 | Polls in a private chat | The targeted send (a DM to a person) declares no poll; the conversation send does | Targeted send: the kernel posts the question as numbered text, reply with the number. Conversation send into the bot's private chat: a native poll |
 | Closing a poll when its step or the facilitation ends | The kernel sends nothing for a poll on close (`updateCard` is for question cards, not polls), so the plugin cannot tell | A poll stays open until a newer round of the same step replaces it (then it is stopped). Taps in a closed step's poll are ignored by the facilitator (`poll_answer_stale`); the facilitator's result message says the vote is over |
@@ -286,9 +286,9 @@ npm run typecheck   # tsc --noEmit
 npm run build        # tsc && copy UI assets into dist/
 ```
 
-The `@omadia/*` peers (`plugin-api`, `channel-sdk`, `orchestrator`) are
-provided by the omadia host at runtime. For local typechecking,
-`tsconfig.json` maps them to a sibling `omadia` checkout (built `dist/`) — see
+The `@idaria/*` peers (`plugin-api`, `channel-sdk`, `orchestrator`) are
+provided by the idaria host at runtime. For local typechecking,
+`tsconfig.json` maps them to a sibling `idaria` checkout (built `dist/`) — see
 `paths` in `tsconfig.json`.
 
 ## Manifest

@@ -13,12 +13,12 @@ import {
   admitDecorations,
   decorationsFor,
   isDecorationAllowed,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 import {
   PersistentSpeakerHistoryStore,
   TELEGRAM_DECORATIONS,
   TELEGRAM_DECORATION_CHANNEL,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { BOT_USERNAME, groupText, harness, memoryStore, privateText, speakerA, speakerB } from './fakes.js';
 

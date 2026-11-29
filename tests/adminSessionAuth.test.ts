@@ -1,5 +1,5 @@
 /**
- * byte5ai/omadia#2355 — the admin API uses the operator's omadia session on a
+ * byte5ai/idaria#2355 — the admin API uses the operator's idaria session on a
  * kernel that resolves it; the `telegram_admin_token` bearer is only the
  * fallback for older kernels. Cross-site writes are refused.
  */
@@ -9,9 +9,9 @@ import type { AddressInfo } from 'node:net';
 
 import express from 'express';
 
-import { createAdminAuth } from '@omadia/channel-telegram';
+import { createAdminAuth } from '@idaria/channel-telegram';
 
-const COOKIE = 'omadia_session=valid';
+const COOKIE = 'idaria_session=valid';
 
 async function serve(auth: ReturnType<typeof createAdminAuth>) {
   const app = express();
@@ -23,7 +23,7 @@ async function serve(auth: ReturnType<typeof createAdminAuth>) {
   return { base, close: () => new Promise<void>((r) => server.close(() => r())) };
 }
 
-describe('Telegram admin auth (omadia#2355)', () => {
+describe('Telegram admin auth (idaria#2355)', () => {
   it('accepts the operator session and ignores a bearer token', async () => {
     const { base, close } = await serve(
       createAdminAuth({ operatorOf: async (c) => (c === COOKIE ? { email: 'op@example.com' } : null), adminToken: 't' }),

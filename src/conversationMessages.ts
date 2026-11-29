@@ -1,5 +1,5 @@
 /**
- * Inbound message events for native facilitators (byte5ai/omadia#2043, spec
+ * Inbound message events for native facilitators (byte5ai/idaria#2043, spec
  * 2042 criterion 30): in a conversation an agent moderates, the kernel needs
  * what people write, with the author as Telegram states it. The kernel also
  * matches a typed answer to a question it posted as text by these events, so
@@ -28,7 +28,7 @@
  * asked for it, and never tells a bot about a deletion), reactions.
  */
 
-import type { ConversationMessageEvent } from '@omadia/channel-sdk';
+import type { ConversationMessageEvent } from '@idaria/channel-sdk';
 
 import type { TelegramMessage, TelegramPollAnswer, TelegramUser } from './telegramBot.js';
 import { chosenOptionIds, type PostedPoll } from './telegramPolls.js';

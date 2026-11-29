@@ -1,16 +1,16 @@
 schema_version: "1"
 
 identity:
-  id: "@omadia/channel-telegram"
+  id: "@idaria/channel-telegram"
   name: "Telegram Channel"
-  version: "0.9.1"
+  version: "0.10.0"
   kind: "channel"
   domain: "channel.telegram"
-  description: "Telegram als zweiter First-Class-Channel von Omadia. Spricht die Telegram Bot API direkt (kein Drittanbieter-SDK), supports Webhook + Long-Polling-Fallback, Antworten als Klartext (Absender nur wo nötig, Beiträge anderer Agenten als \"Name: …\", Auswahl per Nummer statt Buttons), Agentenwahl per /agent, ehrlicher Gruppen-Roster (complete/partial/unknown), eigener Bot pro Agent möglich. Self-contained — keine `depends_on`-Beziehung. Validiert die @omadia/channel-sdk Contracts gegen ein Runtime ohne Bot-Framework."
+  description: "Telegram als zweiter First-Class-Channel von idaria. Spricht die Telegram Bot API direkt (kein Drittanbieter-SDK), supports Webhook + Long-Polling-Fallback, Antworten als Klartext (Absender nur wo nötig, Beiträge anderer Agenten als \"Name: …\", Auswahl per Nummer statt Buttons), Agentenwahl per /agent, ehrlicher Gruppen-Roster (complete/partial/unknown), eigener Bot pro Agent möglich. Self-contained — keine `depends_on`-Beziehung. Validiert die @idaria/channel-sdk Contracts gegen ein Runtime ohne Bot-Framework."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "channel"
@@ -21,7 +21,7 @@ compat:
   # registerAgentIdentityProvider, asChannelKey per bot, agent_own_bot, the
   # proactive send's speaker and disposer, RoutineTurnInput.conductorBinding.
   # 0.6.0 raises it to 1.82.0: the conversation provider implements `react`
-  # (plugin-api 1.82.0, channel-sdk 0.3.9; byte5ai/omadia#2151).
+  # (plugin-api 1.82.0, channel-sdk 0.3.9; byte5ai/idaria#2151).
   core: ">=1.82.0 <2.0"
   node: ">=20"
 
@@ -135,9 +135,9 @@ setup:
     - key: "system_name"
       type: "string"
       label: "Name des Systems"
-      help: "Der Name, mit dem der Bot das System in seinen eigenen Texten nennt: Willkommen nach dem Pairing (\"Willkommen zum <Name> System\"), Begrüßung, Hinweis für nicht gekoppelte Nutzer, Gruppen-Freischaltung. Leer → `omadia`."
+      help: "Der Name, mit dem der Bot das System in seinen eigenen Texten nennt: Willkommen nach dem Pairing (\"Willkommen zum <Name> System\"), Begrüßung, Hinweis für nicht gekoppelte Nutzer, Gruppen-Freischaltung. Leer → `idaria`."
       required: false
-      default: "omadia"
+      default: "idaria"
     - key: "telegram_admin_token"
       type: "secret"
       label: "Admin-Token"
@@ -159,7 +159,7 @@ playbook:
     (Bot-API-Limitierung — non-admin Members bleiben für die Agent-Runtime
     unsichtbar). Antworten sind Klartext ohne Buttons, Reaktionen oder
     Fußzeilen. Neben dem eigenen Bot der Installation kann jeder Agent einen
-    eigenen Bot haben (Token auf der Agent-Seite in omadia, Schlüssel
+    eigenen Bot haben (Token auf der Agent-Seite in idaria, Schlüssel
     `tg:<botId>`); wer diesem Bot schreibt, spricht mit genau diesem Agenten.
     Ohne eigenen Bot werden Agenten per `/agent <Name>` gewählt (`/agent` ohne Namen löscht die Auswahl,
     `/agents` listet; der Agent hinter dem Resolver führt es aus, der Kanal reicht
@@ -180,7 +180,7 @@ permissions:
   memory:
     reads: []
     writes: []
-    # ADR-0256 (omadia#2232) — the top-level /memories tree this plugin owns
+    # ADR-0256 (idaria#2232) — the top-level /memories tree this plugin owns
     # through memoryStore@1: pairings, group members, speaker history, polls.
     # No other plugin may read or change it.
     trees: ["pairings"]
@@ -190,7 +190,7 @@ permissions:
   network:
     outbound:
       - "api.telegram.org"
-  # The two webhook mounts. Telegram POSTs updates without an omadia session,
+  # The two webhook mounts. Telegram POSTs updates without an idaria session,
   # so the kernel's session gate answers them 401 unless the operator grants
   # these prefixes. Each handler authenticates the request itself: Telegram
   # echoes the bot's webhook secret in `X-Telegram-Bot-Api-Secret-Token`, and
@@ -218,8 +218,8 @@ integrations:
 #     and feeds `bundle.agent` into the TelegramBot. Without it the channel
 #     has nothing to delegate user turns to, so we hard-block (S+10-4b).
 #
-# omadia#838 — declare every capability this channel resolves through
-# `ctx.services.get`, retiring the `@omadia/channel-telegram` row in
+# idaria#838 — declare every capability this channel resolves through
+# `ctx.services.get`, retiring the `@idaria/channel-telegram` row in
 # `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
 #
 # `requires:` (genuinely cannot activate without it, AND a plugin manifest
@@ -227,8 +227,8 @@ integrations:
 #   - `chatAgent@^1`   — orchestrator-published ChatAgentBundle; activate()
 #                        throws when absent.
 #   - `memoryStore@^1` — the pairing store is backed by it; activate() throws
-#                        when absent. Published by `@omadia/memory` /
-#                        `@omadia/memory-postgres` (both declare
+#                        when absent. Published by `@idaria/memory` /
+#                        `@idaria/memory-postgres` (both declare
 #                        `provides: memoryStore@1`), so a `requires:` edge
 #                        resolves and orders the provider first. This replaces
 #                        the earlier "structurally injected via DI, promotion

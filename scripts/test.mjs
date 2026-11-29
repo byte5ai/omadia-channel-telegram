@@ -2,15 +2,15 @@
 /**
  * test.mjs — run the TypeScript test suite with zero extra dependencies.
  *
- * Same shape as `omadia-channel-teams/scripts/test.mjs`, deliberately: two
+ * Same shape as `idaria-channel-teams/scripts/test.mjs`, deliberately: two
  * channel plugins that run their tests two different ways is one more thing to
  * remember for no benefit. Node's built-in test runner (`node:test`) + assert
  * drive the tests; esbuild (already a dev dependency) transpiles each
  * `tests/*.test.ts` into `.test-build/` first.
  *
- * `@omadia/channel-telegram` is kept external so tests exercise the built
+ * `@idaria/channel-telegram` is kept external so tests exercise the built
  * `dist/` (self-reference via package.json `exports`, requires a build first);
- * the `@omadia/*` peers are external too since tests only import types from
+ * the `@idaria/*` peers are external too since tests only import types from
  * them, which are erased. Then `node --test` runs the transpiled output.
  */
 
@@ -61,10 +61,10 @@ await build({
   sourcemap: 'inline',
   logLevel: 'error',
   external: [
-    '@omadia/channel-telegram',
-    '@omadia/channel-sdk',
-    '@omadia/orchestrator',
-    '@omadia/plugin-api',
+    '@idaria/channel-telegram',
+    '@idaria/channel-sdk',
+    '@idaria/orchestrator',
+    '@idaria/plugin-api',
     // A real HTTP round-trip needs the real express (CJS; cannot be bundled into ESM).
     'express',
   ],

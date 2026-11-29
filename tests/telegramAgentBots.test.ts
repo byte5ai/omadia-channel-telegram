@@ -16,7 +16,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { InMemorySpeakerHistoryStore } from '@omadia/channel-sdk';
+import { InMemorySpeakerHistoryStore } from '@idaria/channel-sdk';
 import {
   AGENT_BOT_TOKEN_PREFIX,
   PairingStore,
@@ -29,7 +29,7 @@ import {
   type AgentBotDeps,
   type TelegramApiClient,
   type TelegramBotRuntime,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { fakeResolver, groupText, harness, memoryStore, privateText, recordingApi, speakerA } from './fakes.js';
 

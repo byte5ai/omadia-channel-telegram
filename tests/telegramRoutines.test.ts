@@ -7,7 +7,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { InMemorySpeakerHistoryStore } from '@omadia/channel-sdk';
+import { InMemorySpeakerHistoryStore } from '@idaria/channel-sdk';
 import {
   PairingStore,
   TelegramEmitter,
@@ -15,13 +15,13 @@ import {
   createTelegramRoutineTurn,
   parseDeliveryRef,
   type DmPolicy,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { BOT_ID, fakeResolver, harness, memoryStore, privateText, recordingApi, speakerA, speakerB } from './fakes.js';
 
 const SHARED_KEY = `tg:${String(BOT_ID)}`;
 const MIRA_KEY = 'tg:7000000001';
-const CHANNEL_ID = '@omadia/channel-telegram';
+const CHANNEL_ID = '@idaria/channel-telegram';
 
 function bot(key: string, nativeIdentity: boolean) {
   const api = recordingApi();

@@ -40,7 +40,7 @@ export const FAIL_CLOSED_DM_POLICY: DmPolicy = 'pairing';
  * The configured DM policy. Case and surrounding blanks are ignored
  * (`Pairing`, ` open `). A missing, blank or unknown value is the
  * fail-closed `pairing`, never `open`: a typo must not let anyone chat with
- * the bot (byte5ai/omadia#1998). `onInvalid` reports an unknown value.
+ * the bot (byte5ai/idaria#1998). `onInvalid` reports an unknown value.
  */
 export function parseDmPolicy(raw: unknown, onInvalid?: (raw: string) => void): DmPolicy {
   if (typeof raw !== 'string' || raw.trim().length === 0) return FAIL_CLOSED_DM_POLICY;
@@ -73,7 +73,7 @@ export async function evaluateDmPolicy(input: {
   policy: DmPolicy;
   telegramUserId: number;
   store: PairingStore;
-  /** Names the system in the refusal; default "omadia". */
+  /** Names the system in the refusal; default "idaria". */
   systemName?: string;
   /** Language of the refusal; default German. */
   locale?: SystemLocale;

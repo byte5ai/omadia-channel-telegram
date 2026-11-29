@@ -7,7 +7,7 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { channelUserPrincipal } from '@omadia/channel-sdk';
+import { channelUserPrincipal } from '@idaria/channel-sdk';
 
 import { BOT_USERNAME, fakeResolver, groupText, harness, privateText, speakerA, speakerB } from './fakes.js';
 

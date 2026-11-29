@@ -13,7 +13,7 @@
  * through unchanged, so an ordinary answer in words still works.
  */
 
-import type { OutgoingInteractive } from '@omadia/channel-sdk';
+import type { OutgoingInteractive } from '@idaria/channel-sdk';
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000;
 

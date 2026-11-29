@@ -1,6 +1,6 @@
 /**
  * The keys this channel routes on, for the operator's `/operator/channels`
- * page (byte5ai/omadia#2001, SDK `ChannelKeyDirectory`, ADR-0135). Without a
+ * page (byte5ai/idaria#2001, SDK `ChannelKeyDirectory`, ADR-0135). Without a
  * directory the page listed no Telegram row, so an agent could not be bound
  * to a Telegram chat from the UI.
  *
@@ -12,7 +12,7 @@
  * §5.3) and needs no binding.
  */
 
-import type { ChannelKeyDirectory, ChannelKeyEntry } from '@omadia/channel-sdk';
+import type { ChannelKeyDirectory, ChannelKeyEntry } from '@idaria/channel-sdk';
 
 import type { PairingStore } from './pairingStore.js';
 

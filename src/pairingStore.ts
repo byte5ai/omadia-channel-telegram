@@ -49,7 +49,7 @@ export interface DmBinding {
   /** ISO-8601 of binding creation. */
   boundAt: string;
   /**
-   * ADR-0225 — the kernel linked this Telegram account to the omadia account
+   * ADR-0225 — the kernel linked this Telegram account to the idaria account
    * `harnessIdentityId` (a `users.id`). Absent on allow-list pairings and on
    * bindings made before 0.9.0, whose `harnessIdentityId` is free text.
    */

@@ -17,7 +17,7 @@ import type { AddressInfo } from 'node:net';
 
 import express from 'express';
 
-import { createTelegramWebhookRouter, type TelegramBot } from '@omadia/channel-telegram';
+import { createTelegramWebhookRouter, type TelegramBot } from '@idaria/channel-telegram';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pluginSource = readFileSync(join(here, '..', 'src', 'plugin.ts'), 'utf8');

@@ -1,11 +1,11 @@
 /**
- * byte5ai/omadia#2001 — the keys /operator/channels lists are exactly the
+ * byte5ai/idaria#2001 — the keys /operator/channels lists are exactly the
  * ones a turn is resolved on.
  */
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import { PairingStore, createTelegramChannelDirectory } from '@omadia/channel-telegram';
+import { PairingStore, createTelegramChannelDirectory } from '@idaria/channel-telegram';
 
 import { BOT_USERNAME, harness, memoryStore } from './fakes.js';
 
@@ -30,7 +30,7 @@ describe('#2001 — Telegram channel key directory', () => {
     });
     const directory = createTelegramChannelDirectory({
       channelType: 'telegram',
-      originPluginId: '@omadia/channel-telegram',
+      originPluginId: '@idaria/channel-telegram',
       botUsername: BOT_USERNAME,
       pairingStore: store,
     });

@@ -1,11 +1,11 @@
 /**
- * Getting an agent's file into a Telegram chat (byte5ai/omadia#1993).
+ * Getting an agent's file into a Telegram chat (byte5ai/idaria#1993).
  *
  * The kernel hands a channel an attachment as a URL. Telegram fetches a URL
  * only when it can reach it (never `localhost`) and, for `sendDocument`,
  * only for GIF, PDF and ZIP, so Office files never arrived by URL. A kernel
  * with the attachment read seam (`CoreApi.readAttachment`, channel-sdk
- * 0.3.16, omadia ADR-0222) gives the channel the bytes of a file it serves
+ * 0.3.16, idaria ADR-0222) gives the channel the bytes of a file it serves
  * itself; those are uploaded as multipart. A URL that is not the kernel's is
  * still sent by URL. When neither works the person is told which file is
  * missing, and the agent learns it through the turn history.

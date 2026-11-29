@@ -1,5 +1,5 @@
 /**
- * Native facilitators in Telegram (byte5ai/omadia-channel-telegram#8, spec
+ * Native facilitators in Telegram (byte5ai/idaria-channel-telegram#8, spec
  * 2043 §5.3, §5.5, §6.4), on a simulated Bot API:
  *  - readiness per bot and group, and the group's capability snapshot;
  *  - join / leave / bot_added events to the kernel, deduplicated;
@@ -11,8 +11,8 @@
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import type { ConversationMembershipEvent, ConversationMessageEvent } from '@omadia/channel-sdk';
-import { InMemorySpeakerHistoryStore } from '@omadia/channel-sdk';
+import type { ConversationMembershipEvent, ConversationMessageEvent } from '@idaria/channel-sdk';
+import { InMemorySpeakerHistoryStore } from '@idaria/channel-sdk';
 import {
   GroupMemberTracker,
   PairingStore,
@@ -29,7 +29,7 @@ import {
   type TelegramBotOptions,
   type TelegramReadinessBot,
   type TelegramUpdate,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { BOT_ID, BOT_USERNAME, groupText, harness, memoryStore, recordingApi } from './fakes.js';
 

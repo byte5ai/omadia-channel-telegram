@@ -1,6 +1,6 @@
 /**
- * Review fixes for native facilitators (byte5ai/omadia-channel-telegram#13):
- *  - multiple-answer polls for approval votes (`multipleAnswers`, omadia#2155);
+ * Review fixes for native facilitators (byte5ai/idaria-channel-telegram#13):
+ *  - multiple-answer polls for approval votes (`multipleAnswers`, idaria#2155);
  *  - a runoff round stops the earlier poll of the same step (`stopPoll`);
  *  - a refused poll is followed by the options as text;
  *  - one person's poll answers keep their order;
@@ -9,13 +9,13 @@
  *  - readiness and snapshot survive a failing activation lookup, and a read
  *    unaddressed message verifies privacy off;
  *  - images are downloaded only behind the gates;
- *  - private turns state `replyToMessageId` (omadia#2157).
+ *  - private turns state `replyToMessageId` (idaria#2157).
  */
 import { describe, it } from 'node:test';
 import { strict as assert } from 'node:assert';
 
-import type { ConversationMembershipEvent, ConversationMessageEvent } from '@omadia/channel-sdk';
-import { InMemorySpeakerHistoryStore } from '@omadia/channel-sdk';
+import type { ConversationMembershipEvent, ConversationMessageEvent } from '@idaria/channel-sdk';
+import { InMemorySpeakerHistoryStore } from '@idaria/channel-sdk';
 import {
   PairingStore,
   TelegramConversationMessages,
@@ -29,7 +29,7 @@ import {
   type TelegramBotOptions,
   type TelegramReadinessBot,
   type TelegramUpdate,
-} from '@omadia/channel-telegram';
+} from '@idaria/channel-telegram';
 
 import { BOT_ID, BOT_USERNAME, groupText, harness, memoryStore, privateText, recordingApi } from './fakes.js';
 
@@ -92,7 +92,7 @@ function pollAnswer(optionIds: number[], pollId = 'tg-poll-1', user = person(7, 
   return { update_id: nextUpdate++, poll_answer: { poll_id: pollId, user, option_ids: optionIds } };
 }
 
-describe('multiple-answer polls (omadia#2155)', () => {
+describe('multiple-answer polls (idaria#2155)', () => {
   it('multipleAnswers posts a multiple-answer poll and answers carry optionIds', async () => {
     const r = await rig();
     await r.post('step-1:1', { multipleAnswers: true });
@@ -346,7 +346,7 @@ describe('images are downloaded only behind the gates', () => {
   });
 });
 
-describe('replyToMessageId on private turns (omadia#2157)', () => {
+describe('replyToMessageId on private turns (idaria#2157)', () => {
   it('a reply in a private chat states the replied message id; a group turn does not', async () => {
     const h = harness();
     const reply = privateText('done', 7);

@@ -3,13 +3,13 @@
  * greeting, the refusal for an unpaired DM and the group-activation notice.
  *
  * They name the system the operator configured in the `system_name` setup
- * field. Without one the system is called "omadia", so an installation never
+ * field. Without one the system is called "idaria", so an installation never
  * shows another company's product name.
  */
 
 export type SystemLocale = 'de' | 'en';
 
-export const DEFAULT_SYSTEM_NAME = 'omadia';
+export const DEFAULT_SYSTEM_NAME = 'idaria';
 /** Longer names are cut; a name is a label, not a sentence. */
 const MAX_SYSTEM_NAME_LENGTH = 60;
 
@@ -27,8 +27,8 @@ export function systemLocaleOf(languageCode: string | undefined): SystemLocale {
 
 /**
  * The welcome after a pairing. The pairing allows this Telegram account to
- * chat with the bot; it does not link it to an omadia user (that needs the
- * kernel link of omadia ADR-0225, byte5ai/omadia#1995), so the text says
+ * chat with the bot; it does not link it to an idaria user (that needs the
+ * kernel link of idaria ADR-0225, byte5ai/idaria#1995), so the text says
  * "allowed", never "connected as". The operator's label is named as the
  * pairing's label only.
  */
@@ -51,7 +51,7 @@ export function pairedWelcomeText(name: string, identityLabel: string, locale: S
 }
 
 /**
- * ADR-0225 — the kernel linked the Telegram account to an omadia account.
+ * ADR-0225 — the kernel linked the Telegram account to an idaria account.
  * Only this text says "connected as"; an allow-list pairing never does.
  */
 export function linkedWelcomeText(name: string, accountName: string, locale: SystemLocale): string {
@@ -59,14 +59,14 @@ export function linkedWelcomeText(name: string, accountName: string, locale: Sys
     ? [
         `Welcome to the ${name} system!`,
         '',
-        `Your Telegram account is now connected to the omadia account of ${accountName}. I answer you as that account.`,
+        `Your Telegram account is now connected to the idaria account of ${accountName}. I answer you as that account.`,
         '',
         'Just ask me a question, I answer directly.',
       ].join('\n')
     : [
         `Willkommen zum ${name} System!`,
         '',
-        `Dein Telegram-Konto ist jetzt mit dem omadia-Konto von ${accountName} verbunden. Ich antworte dir als dieses Konto.`,
+        `Dein Telegram-Konto ist jetzt mit dem idaria-Konto von ${accountName} verbunden. Ich antworte dir als dieses Konto.`,
         '',
         'Stell mir einfach eine Frage, ich antworte direkt.',
       ].join('\n');
@@ -106,7 +106,7 @@ export interface GroupActivationFacts {
   /**
    * The bot receives every group message: BotFather privacy mode is off, or
    * it is an administrator of the group. Otherwise an @-mention never reaches
-   * it (byte5ai/omadia#1997).
+   * it (byte5ai/idaria#1997).
    */
   readonly readsAllMessages: boolean;
 }

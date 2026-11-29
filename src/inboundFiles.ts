@@ -1,5 +1,5 @@
 /**
- * Files the bot cannot read (byte5ai/omadia#1999). The channel reads text and
+ * Files the bot cannot read (byte5ai/idaria#1999). The channel reads text and
  * images (JPEG, PNG, GIF, WebP up to 5 MB). Everything else a person sends
  * (PDF, Office, HEIC, voice, video, stickers) is not silently dropped: the
  * person is told per file why it was not read, and the turn text carries a

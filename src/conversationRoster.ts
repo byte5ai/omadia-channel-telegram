@@ -28,7 +28,7 @@ import type {
   ConversationRosterProvider,
   ConversationRosterRequest,
   ConversationRosterStatus,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 
 import type { ChatParticipant } from './kernel-types.js';
 import type { PairingStore } from './pairingStore.js';

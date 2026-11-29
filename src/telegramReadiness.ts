@@ -1,6 +1,6 @@
 /**
  * Readiness and the meeting source for native facilitators (#2043, #2091,
- * byte5ai/omadia-channel-telegram#8).
+ * byte5ai/idaria-channel-telegram#8).
  *
  * Readiness: can the bot `asChannelKey` moderate this group: is it there, may
  * it read messages that do not mention it, can it post? The kernel refuses a
@@ -25,8 +25,8 @@
  * facilitator would never post a poll here.
  */
 
-import type { ChannelReadinessProvider, MeetingSourceProvider } from '@omadia/channel-sdk';
-import type { ChannelReadinessIssue, ChannelReadinessReport, SessionCapabilitySnapshot } from '@omadia/plugin-api';
+import type { ChannelReadinessProvider, MeetingSourceProvider } from '@idaria/channel-sdk';
+import type { ChannelReadinessIssue, ChannelReadinessReport, SessionCapabilitySnapshot } from '@idaria/plugin-api';
 
 import type { PairingStore } from './pairingStore.js';
 import { TELEGRAM_CHANNEL_TYPE, type TelegramApiClient } from './telegramBot.js';
@@ -81,7 +81,7 @@ async function checkReadiness(
   if (!isActivated) {
     return notReady(
       'app_not_installed',
-      `${name} is not activated in this group: a person paired with omadia has to add ${name} to the group`,
+      `${name} is not activated in this group: a person paired with idaria has to add ${name} to the group`,
     );
   }
 

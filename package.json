@@ -1,6 +1,6 @@
 {
-  "name": "@omadia/channel-telegram",
-  "version": "0.9.1",
+  "name": "@idaria/channel-telegram",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "main": "dist/index.js",
@@ -21,13 +21,13 @@
     "clean": "rm -rf dist out .test-build *.tsbuildinfo"
   },
   "peerDependencies": {
-    "@omadia/channel-sdk": "*",
-    "@omadia/orchestrator": "*",
-    "@omadia/plugin-api": "*",
+    "@idaria/channel-sdk": "*",
+    "@idaria/orchestrator": "*",
+    "@idaria/plugin-api": "*",
     "express": "^5.0.0"
   },
   "devDependencies": {
-    "@omadia/channel-sdk": "file:../odoo-bot/middleware/packages/harness-channel-sdk",
+    "@idaria/channel-sdk": "file:../odoo-bot/middleware/packages/harness-channel-sdk",
     "@types/express": "^5.0.6",
     "@types/node": "^25.6.0",
     "esbuild": "^0.28.1",
@@ -37,12 +37,12 @@
   "engines": {
     "node": ">=20"
   },
-  "description": "Telegram channel plugin for Omadia. Implements @omadia/channel-sdk's ChannelPlugin contract: Bot-API webhook + optional long-polling fallback, plain-text answers with attributed speakers, /agent selection, chat-member roster, and HTTP route for the Telegram webhook endpoint. Self-contained \u2014 no depends_on relationship to other integrations.",
+  "description": "Telegram channel plugin for idaria. Implements @idaria/channel-sdk's ChannelPlugin contract: Bot-API webhook + optional long-polling fallback, plain-text answers with attributed speakers, /agent selection, chat-member roster, and HTTP route for the Telegram webhook endpoint. Self-contained \u2014 no depends_on relationship to other integrations.",
   "license": "MIT",
-  "homepage": "https://github.com/byte5ai/omadia-channel-telegram",
+  "homepage": "https://github.com/byte5ai/idaria-channel-telegram",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byte5ai/omadia-channel-telegram.git"
+    "url": "https://github.com/byte5ai/idaria-channel-telegram.git"
   },
   "dependencies": {
     "zod": "^4.4.3"

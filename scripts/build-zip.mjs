@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — compile an Omadia plugin/channel and produce an uploadable ZIP.
+ * build-zip.mjs — compile an idaria plugin/channel and produce an uploadable ZIP.
  *
  * Run it from a plugin package directory (it reads ./package.json from the
  * current working directory):
@@ -8,7 +8,7 @@
  *     npm run build        # → out/<id>-<version>.zip
  *
  * Why esbuild and not plain `tsc`?
- *   The Omadia host resolves a plugin's bare imports against ITS OWN
+ *   The idaria host resolves a plugin's bare imports against ITS OWN
  *   node_modules. Anything the host does NOT already ship (e.g. discord.js,
  *   @slack/web-api, an SDK you add) must therefore be BUNDLED into
  *   dist/plugin.js. We esbuild-bundle `src/plugin.ts` → `dist/plugin.js`
@@ -71,9 +71,9 @@ await build({
   logLevel: 'info',
   banner: { js: ESM_BANNER },
   external: [
-    // Host-provided peers — NEVER bundle these; the Omadia host supplies them.
-    '@omadia/plugin-api',
-    '@omadia/channel-sdk',
+    // Host-provided peers — NEVER bundle these; the idaria host supplies them.
+    '@idaria/plugin-api',
+    '@idaria/channel-sdk',
     'express',
     // Optional native acceleration modules some platform SDKs (discord.js / ws,
     // voice libs, …) load via try/catch. Keeping them external + absent is
@@ -109,7 +109,7 @@ for (const entry of INCLUDE) {
 
 // package.json is staged, not copied: devDependencies are removed first.
 // Nothing installs them from a plugin ZIP, and this package's
-// `@omadia/channel-sdk` entry is a `file:../odoo-bot/middleware/...` path — the
+// `@idaria/channel-sdk` entry is a `file:../odoo-bot/middleware/...` path — the
 // published 0.2.0 artifact carries it today, which puts one machine's
 // directory layout into a publicly downloadable file and would break any host
 // that ran an install against it.

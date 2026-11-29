@@ -33,7 +33,7 @@ import {
   type PaceClock,
   unsharedConversationScope,
   type ScopeId,
-} from '@omadia/channel-sdk';
+} from '@idaria/channel-sdk';
 import { resolveAgentForTurn, type ChannelRouteLookup } from './agentResolution.js';
 import { OwnPosts } from './ownPosts.js';
 import { telegramTurnUserId, TELEGRAM_LINK_CHANNEL_TYPE, type AccountLinks } from './accountLinks.js';
@@ -334,7 +334,7 @@ export function telegramTurnOrigin(args: {
     ...(conversationType ? { conversationType } : {}),
     ...(args.chatId !== undefined ? { channelConversationId: String(args.chatId) } : {}),
     ...(args.messageId !== undefined ? { messageId: String(args.messageId) } : {}),
-    // since channel-sdk 0.3.11 / plugin-api 1.85.0 (omadia#2157): a reply to a reminder the bot
+    // since channel-sdk 0.3.11 / plugin-api 1.85.0 (idaria#2157): a reply to a reminder the bot
     // sent DMs the kernel the same id the send reported as `messageId`.
     ...(isPrivate && args.replyToMessageId !== undefined ? { replyToMessageId: String(args.replyToMessageId) } : {}),
     ...(userRef ? { speaker: { kind: userRef.kind, id: userRef.id, ...(userRef.displayName ? { displayName: userRef.displayName } : {}) } } : {}),
@@ -647,7 +647,7 @@ export interface TelegramBotOptions {
   accountLinks?: AccountLinks;
   /** DM auth policy (S+7.6). Defaults to 'pairing' if not specified by caller. */
   dmPolicy?: DmPolicy;
-  /** The system the bot's own texts name (`system_name`); default "omadia". */
+  /** The system the bot's own texts name (`system_name`); default "idaria". */
   systemName?: string;
   /**
    * Bot identity (S+7.7+). Used to filter group messages so the bot only

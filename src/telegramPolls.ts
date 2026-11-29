@@ -1,6 +1,6 @@
 /**
  * Native Telegram polls for kernel polls (spec 2043 §6.4: "polls as native
- * polls where the channel has them", byte5ai/omadia-channel-telegram#8).
+ * polls where the channel has them", byte5ai/idaria-channel-telegram#8).
  *
  * The kernel posts a `SendPoll` (its own `pollId`, option ids and labels);
  * this plugin sends it with `sendPoll` as a NON-anonymous poll, because only
@@ -17,7 +17,7 @@
  *
  * Limits, documented in the README:
  *  - multiple answers only when the kernel says so (`multipleAnswers`, since
- *    plugin-api 1.84.0 / channel-sdk 0.3.10, omadia#2155); without it every poll is
+ *    plugin-api 1.84.0 / channel-sdk 0.3.10, idaria#2155); without it every poll is
  *    single choice.
  *  - a retracted vote (`option_ids: []`) is not reported: the kernel has no
  *    form for "no answer", so the last ballot stays until it is changed.

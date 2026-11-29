@@ -1,6 +1,6 @@
 /**
  * Telegram refuses a message longer than 4096 characters (after entity
- * parsing), byte5ai/omadia#1989. An answer is cut into parts before it is
+ * parsing), byte5ai/idaria#1989. An answer is cut into parts before it is
  * converted to HTML, so every part is valid HTML on its own: a cut never
  * falls inside a tag, and a fenced code block that spans a cut is closed at
  * the end of one part and opened again at the start of the next.

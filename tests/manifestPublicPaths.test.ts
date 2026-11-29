@@ -1,10 +1,10 @@
 /**
- * Telegram delivers updates to the bot webhooks without an omadia session.
+ * Telegram delivers updates to the bot webhooks without an idaria session.
  * The kernel's blanket session gate answers every `/api/*` request that is
  * neither a core exemption nor a granted plugin public path with
  * `401 auth.missing`, so a webhook the manifest does not declare never reaches
  * its handler: the installation's bot and every agent bot stay silent in
- * webhook mode (found live on 2026-11-23, omadia-channel-telegram#8).
+ * webhook mode (found live on 2026-11-23, idaria-channel-telegram#8).
  *
  * The declared prefixes must be exactly the two webhook mounts and must not
  * open the admin router, which authenticates with its own bearer token and has
